@@ -11,6 +11,7 @@ torna il file resta quello precedente e lo script termina con errore.
 
 import hashlib
 import json
+import os
 import re
 import shutil
 import sys
@@ -39,7 +40,7 @@ def get(url, tentativi=5, opzionale=False):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "cruscotto-spesa-stato/1.0"})
             with urllib.request.urlopen(req, timeout=60) as r:
-                time.sleep(0.15)
+                time.sleep(0.4)  # ritmo garbato verso i server pubblici
                 dati = json.loads(r.read().decode("utf-8"))
             CACHE.mkdir(parents=True, exist_ok=True)
             cache.write_text(json.dumps(dati), encoding="utf-8")
@@ -362,10 +363,20 @@ def aggiorna():
         avvisi_fonti.append(f"OpenCoesione non raggiungibile ({e}): restano i dati aggiornati al "
                             f"{dati_coesione.get('aggiornato', 'precedente aggiornamento')}")
 
-    esercizi = []
+    # I rendiconti degli anni chiusi sono definitivi: si riusano quelli già salvati e si riscaricano solo l'ultimo
+    # rendiconto e i dati dell'anno in corso. Così si fanno poche centinaia di richieste invece di 1.600
+    # (OpenBDAP rallenta o interrompe le richieste troppo numerose). COMPLETO=1 riscarica tutto.
+    salvati = {} if os.environ.get("COMPLETO") else {(e["anno"], e["fase"]): e for e in (vecchi or {}).get("esercizi", [])}
+    esercizi, riusati = [], 0
     for anno, fase in piani:
+        if fase == 4 and anno < max(anni_rendiconto) and (anno, fase) in salvati:
+            esercizi.append(salvati[(anno, fase)])
+            riusati += 1
+            continue
         print(f"  {anno} - {FASI[fase]}...", flush=True)
         esercizi.append(esercizio(anno, fase, missioni))
+    if riusati:
+        print(f"  riusati {riusati} rendiconti definitivi già salvati", flush=True)
 
     dati = {
         "aggiornato_il": date.today().isoformat(),
