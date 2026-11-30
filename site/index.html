@@ -206,7 +206,7 @@ section > .wrap { display: grid; gap: clamp(24px, 3vw, 36px); }
 section > .wrap > * { min-width: 0; }
 .head { display: grid; gap: 12px; max-width: 760px; }
 .view { animation: viewIn .55s var(--ease); }
-@keyframes viewIn { from { opacity: 0; transform: translateY(28px); } }
+@keyframes viewIn { from { transform: translateY(28px); } }
 
 /* fascia scura di apertura */
 .hero { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(110% 120% at 85% -10%, var(--hero-2) 0%, var(--hero) 55%); color: var(--hero-ink); padding-block: clamp(40px, 6vw, 80px); }
@@ -241,8 +241,9 @@ section > .wrap > * { min-width: 0; }
 .hero-facts > div + div { padding-left: 16px; border-left: 1px solid rgb(255 255 255 / .16); }
 .hero-facts .v { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.15rem, 2.4vw, 1.7rem); letter-spacing: -.02em; white-space: nowrap; }
 .hero-facts .v.debt { color: #ff9b8a; }
+#hf-debt::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .35em; vertical-align: -.05em; background: repeating-linear-gradient(135deg, rgb(255 255 255 / .55) 0 3px, rgb(255 255 255 / .12) 3px 6px); border: 1px dashed rgb(255 255 255 / .6); }
 .hero-facts .l { font-size: var(--fs-xs); color: var(--hero-ink-2); line-height: 1.35; }
-@media (max-width: 520px) { .vs-row { grid-template-columns: 4.4rem minmax(0, 1fr); } .vs-bar > div { font-size: .9rem; padding: 0 8px; } .hero-facts > div { padding-right: 8px; } .hero-facts > div + div { padding-left: 10px; } .hero-facts .v { font-size: 1.05rem; white-space: normal; } }
+@media (max-width: 520px) { .vs-gap { font-size: 0 !important; padding: 0 !important; } .vs-row { grid-template-columns: 4.4rem minmax(0, 1fr); } .vs-bar > div { font-size: .9rem; padding: 0 8px; } .hero-facts > div { padding-right: 8px; } .hero-facts > div + div { padding-left: 10px; } .hero-facts .v { font-size: 1.05rem; white-space: normal; } }
 
 /* ricerca */
 .search-card { background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .16); border-radius: 24px; padding: clamp(18px, 2.4vw, 28px); display: grid; gap: 14px; align-content: start; backdrop-filter: blur(6px); }
@@ -425,7 +426,7 @@ button.bar-row:hover, .panel .bar-row:hover { background: var(--surface-2); }
 .cover-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: var(--fs-sm); color: var(--ink-2); }
 .cover-legend span { display: inline-flex; gap: 8px; align-items: center; }
 .cover-legend i { width: 14px; height: 14px; border-radius: 4px; }
-@media (max-width: 640px) { .cover-bar { height: 64px; } .cover-bar > div { padding: 0 8px; } .cover-bar b { font-size: 1.2rem; } .cover-bar span, .cover-bar .u { display: none; } }
+@media (max-width: 640px) { .cover-bar { height: 64px; } .cover-bar > div { padding: 0 8px; } .cover-bar b { font-size: 1.2rem; } .cover-bar span { display: none; } }
 
 /* persone */
 .pcards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
@@ -695,6 +696,7 @@ footer a { color: var(--hero-ink); }
 /* comparsa allo scorrimento */
 .rv { opacity: 0; transform: translateY(40px) scale(.97); transition: opacity .7s ease-out, transform .8s var(--ease); transition-delay: var(--d, 0s); }
 .rv.in { opacity: 1; transform: none; }
+@media print { .rv { opacity: 1 !important; transform: none !important; } .view { animation: none; } }
 .hero::before { animation: drift 16s ease-in-out infinite alternate; }
 .hero::after { animation: drift 20s ease-in-out infinite alternate-reverse; }
 @keyframes drift { to { transform: translate3d(8vw, 5vw, 0) scale(1.15); } }
@@ -937,7 +939,7 @@ footer a { color: var(--hero-ink); }
         <div class="head">
           <p class="kicker">Tutte le voci</p>
           <h2>Le 34 voci di spesa dello Stato</h2>
-          <p class="lede">Ogni riquadro è grande quanto i soldi che riceve: più è grande, più lo Stato spende per quella voce. Tocca un riquadro per saperne di più.</p>
+          <p class="lede">Ogni riquadro è grande quanto i soldi che riceve: più è grande, più lo Stato spende per quella voce. Tocca un riquadro per saperne di più. Nei riquadri più piccoli il nome non entra: passa sopra con il mouse o usa l'Elenco.</p>
         </div>
         <div class="tm-tools">
           <div class="tm-legend" id="tm-legend"></div>
@@ -1090,7 +1092,7 @@ footer a { color: var(--hero-ink); }
         <div class="reg-wrap">
           <div>
             <div class="regmap" id="regmap" role="group" aria-label="Regioni"></div>
-            <div class="reg-scale"><span>meno € per abitante</span><span class="g"></span><span>di più</span></div>
+            <div class="reg-scale"><span id="reg-min">meno € per abitante</span><span class="g"></span><span id="reg-max">di più</span></div>
           </div>
           <div class="card reg-det" id="reg-det"></div>
         </div>
@@ -1565,7 +1567,7 @@ footer a { color: var(--hero-ink); }
     const ha = es.fase === 4 ? "Ha incassato" : "Prevede di incassare";
     $("vs").innerHTML = `
       <div class="vs-row"><span class="lb">Spese</span><div class="vs-bar"><div class="vs-spese" style="width:${c.spese / maxv * 100}%">${mld(c.spese)}</div></div></div>
-      <div class="vs-row"><span class="lb">Incassi</span><div class="vs-bar"><div class="vs-entrate" style="width:${inc / maxv * 100}%">${mld(inc)}</div>${c.debt > 0 ? `<div class="vs-gap" style="width:${c.debt / maxv * 100}%">−${nf0.format(c.debt / 1e9)}</div>` : ""}</div></div>
+      <div class="vs-row"><span class="lb">Incassi</span><div class="vs-bar"><div class="vs-entrate" style="width:${inc / maxv * 100}%">${mld(inc)}</div>${c.debt > 0 ? `<div class="vs-gap" style="width:${c.debt / maxv * 100}%">−${nf0.format(c.debt / 1e9)} mld</div>` : ""}</div></div>
 `;
     $("vs").setAttribute("aria-label", `Spese ${mld(c.spese)}, incassi ${mld(inc)}, differenza ${mld(c.debt)} coperta con nuovo debito`);
     countTo($("hf-inc"), inc / p, v => eur(v));
@@ -2321,7 +2323,7 @@ footer a { color: var(--hero-ink); }
     : null;
 
   // Le cifre dentro un riquadro "salgono" da zero quando il riquadro entra nello schermo
-  const SELETTORI_NUM = ".v, .big, .eur, .eu, b";
+  const SELETTORI_NUM = ".big"; // solo i numeri grandi: negli elenchi le cifre intermedie si leggevano come vere
   function contaNumeri(root) {
     root.querySelectorAll(SELETTORI_NUM).forEach(el => {
       const nodo = [...el.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.textContent));
@@ -2333,7 +2335,7 @@ footer a { color: var(--hero-ink); }
       if (!(fin > 0)) return;
       el.dataset.contato = "1";
       const prima = nodo.textContent.slice(0, m.index), dopo = nodo.textContent.slice(m.index + m[0].length);
-      const t0 = performance.now(), dur = 1100;
+      const t0 = performance.now(), dur = 700;
       const passo = t => {
         const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
         nodo.textContent = prima + conPunti(fin * e, dec) + dopo;
@@ -2504,9 +2506,11 @@ footer a { color: var(--hero-ink); }
     host.style.gridTemplateColumns = "repeat(4, 1fr)";
     host.innerHTML = reg.map((r, i) => {
       const [c, rr, sigla] = TESSERE[r.k] || [1, 9, r.nome.slice(0, 3).toUpperCase()], l = livello(r);
-      return `<button type="button" class="reg ${r.k === regScelta ? "on" : ""}" data-k="${r.k}" style="grid-column:${c};grid-row:${rr};background:var(--seq-${l});color:var(--on-seq-${l});--i:${i}" aria-label="${esc(r.nome)}: ${eur(r.pc)} per abitante">${sigla}<small>${nf0.format(r.pc)}&nbsp;€</small></button>`;
+      return `<button type="button" class="reg ${r.k === regScelta ? "on" : ""}" data-k="${r.k}" style="grid-column:${c};grid-row:${rr};background:var(--seq-${l});color:var(--on-seq-${l});--i:${i}" title="${esc(r.nome)}: ${eur(r.pc)} per abitante" aria-label="${esc(r.nome)}: ${eur(r.pc)} per abitante">${sigla}<small>${nf0.format(r.pc)}&nbsp;€</small></button>`;
     }).join("");
     host.querySelectorAll(".reg").forEach(b => b.addEventListener("click", () => { regScelta = b.dataset.k; renderCoesione(); }));
+    $("reg-min").textContent = `${eur(ord[0].pc)} (${ord[0].nome})`;
+    $("reg-max").textContent = `${eur(ord[ord.length - 1].pc)} (${ord[ord.length - 1].nome})`;
     const r = reg.find(x => x.k === regScelta), media = d3.sum(reg, x => x.costo) / d3.sum(reg, x => x.abitanti);
     $("reg-det").innerHTML = `
       <p class="kicker">Regione</p>
