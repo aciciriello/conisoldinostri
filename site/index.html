@@ -726,7 +726,7 @@ footer a { color: var(--hero-ink); }
         <summary class="icon-btn opts-btn" aria-label="Opzioni di calcolo" title="Opzioni di calcolo"><i data-lucide="sliders-horizontal"></i><span>Opzioni</span></summary>
         <div class="opts-panel">
           <label class="toggle" for="chk-rimborso"><input type="checkbox" id="chk-rimborso">Conta anche i BTP e BOT che scadono e vengono rinnovati</label>
-          <p class="muted">Ogni anno lo Stato restituisce oltre 250 miliardi a chi ha comprato BTP e BOT, e quasi sempre li rinnova con nuovi titoli. È come rinnovare un prestito: non è un servizio ai cittadini, per questo di base non lo contiamo. Gli interessi invece sono sempre inclusi.</p>
+          <p class="muted">Ogni anno lo Stato restituisce oltre 250 miliardi a chi ha comprato BTP e BOT, e quasi sempre li rinnova con nuovi titoli. Funziona come il rinnovo di un prestito e non paga servizi ai cittadini, quindi di base lo escludiamo. Gli interessi invece sono sempre inclusi.</p>
         </div>
       </details>
     </div>
@@ -820,7 +820,7 @@ footer a { color: var(--hero-ink); }
         <div class="head">
           <p class="kicker">Capire in 30 secondi</p>
           <h2>Se lo Stato fosse una famiglia</h2>
-          <p class="lede">Riportiamo il bilancio dello Stato alla misura di una famiglia, con esattamente le stesse proporzioni. Scegli quanto entra in casa ogni mese.</p>
+          <p class="lede">Scegli quanto entra ogni mese in una famiglia. Spese e debito seguono le proporzioni del bilancio dello Stato.</p>
         </div>
         <div class="fam">
           <div class="fam-left">
@@ -846,7 +846,7 @@ footer a { color: var(--hero-ink); }
             <span class="kicker">Il debito pubblico</span>
             <span class="big" id="tz-debito">—</span>
             <p id="tz-debito-p"></p>
-            <span class="go">Scopri il debito <i data-lucide="arrow-right"></i></span>
+            <span class="go">Il debito anno per anno <i data-lucide="arrow-right"></i></span>
           </button>
           <button type="button" class="teaser" data-v="europa">
             <span class="kicker">Italia ed Europa</span>
@@ -862,8 +862,8 @@ footer a { color: var(--hero-ink); }
       <div class="wrap">
         <div class="head">
           <p class="kicker">Approfondisci</p>
-          <h2>Scegli una voce e scopri tutto</h2>
-          <p class="lede">Tocca una scheda: per ogni voce trovi quanto vale, come vengono usati i soldi, quanto costa a ciascuno di noi e com'è cambiata dal 2013.</p>
+          <h2>Le voci del bilancio</h2>
+          <p class="lede">Ogni scheda apre la voce: quanto vale, a cosa servono i soldi, quanto costa a ciascuno di noi e come è cambiata dal 2013.</p>
         </div>
         <h3 class="esp-h"><i data-lucide="arrow-up-right"></i>Dove vanno</h3>
         <div class="esp" id="esp-spese"></div>
@@ -875,7 +875,7 @@ footer a { color: var(--hero-ink); }
     <section>
       <div class="wrap">
         <div class="cta-card">
-          <div><h3>Dove vanno le tue tasse?</h3><p>Scrivi quanto hai pagato e ricevi lo scontrino della spesa pubblica, voce per voce.</p></div>
+          <div><h3>Lo scontrino delle tue tasse</h3><p>Scrivi quanto hai pagato in un anno e vedi come si divide tra le spese dello Stato.</p></div>
           <a class="btn" href="#tasse">Calcola il tuo scontrino <i data-lucide="arrow-right"></i></a>
         </div>
       </div>
@@ -888,7 +888,7 @@ footer a { color: var(--hero-ink); }
       <div class="wrap">
         <div>
           <p class="kicker">Cruscotto di controllo</p>
-          <h2 id="ctrl-title">Come stanno i conti dello Stato?</h2>
+          <h2 id="ctrl-title">I conti dello Stato in cinque indicatori</h2>
           <p class="lede" id="ctrl-lede" style="margin-top:14px"></p>
         </div>
         <div class="ctrl-sum" id="ctrl-sum"></div>
@@ -908,7 +908,7 @@ footer a { color: var(--hero-ink); }
           <p class="lede" id="pr-lede"></p>
         </div>
         <div class="card pr-card">
-          <div class="pr-legend"><span><i class="prev"></i>Previsto nel bilancio</span><span><i class="spe"></i>Pagato davvero</span></div>
+          <div class="pr-legend"><span><i class="prev"></i>Previsto nel bilancio</span><span><i class="spe"></i>Pagato</span></div>
           <div id="pr-rows"></div>
           <button type="button" class="more" id="pr-more"></button>
         </div>
@@ -924,7 +924,7 @@ footer a { color: var(--hero-ink); }
         <div class="head">
           <p class="kicker">Dove vanno</p>
           <h2>Su 100 euro spesi dallo Stato</h2>
-          <p class="lede">Immagina 100 euro spesi dallo Stato: ogni quadratino è un euro. Passa sopra una voce per vederla, toccala per saperne di più.</p>
+          <p class="lede">Ogni quadratino è un euro su 100 spesi dallo Stato. Tocca una voce per aprirla.</p>
         </div>
         <div class="hundred">
           <div class="waffle" id="waffle" role="img"></div>
@@ -997,7 +997,7 @@ footer a { color: var(--hero-ink); }
         <div class="head">
           <p class="kicker">Su 100 euro incassati</p>
           <h2>Quali tasse pagano lo Stato</h2>
-          <p class="lede">Ogni quadratino è un euro dei soldi che lo Stato incassa, senza contare i prestiti. Passa sopra una voce per vederla, toccala per saperne di più.</p>
+          <p class="lede">Ogni quadratino è un euro su 100 incassati, prestiti esclusi. Tocca un'imposta per aprirla.</p>
         </div>
         <div class="hundred">
           <div class="waffle" id="ent-waffle" role="img"></div>
@@ -1053,7 +1053,7 @@ footer a { color: var(--hero-ink); }
           </div>
         </div>
         <div class="card" style="display:grid;gap:10px">
-          <h3>Perché il debito cresce?</h3>
+          <h3>Da dove viene il debito</h3>
           <p class="lede" id="dbt-perche" style="font-size:var(--fs-base)"></p>
         </div>
       </div>
@@ -1110,7 +1110,7 @@ footer a { color: var(--hero-ink); }
         <div class="head">
           <p class="kicker">A misura di persona</p>
           <h2>I conti dello Stato, per ognuno di noi</h2>
-          <p class="lede">I miliardi sono difficili da immaginare. Qui li dividiamo per le persone: quanto fa per ogni lavoratore, famiglia, studente o pensionato.</p>
+          <p class="lede">Qui dividiamo i miliardi per le persone: quanto fa per ogni lavoratore, famiglia, studente o pensionato.</p>
         </div>
         <div class="ctx" id="ctx"></div>
         <div class="pcards" id="pcards"></div>
@@ -1125,7 +1125,7 @@ footer a { color: var(--hero-ink); }
       <div class="wrap">
         <div>
           <p class="kicker">Le tue tasse</p>
-          <h2>Dove vanno i soldi che hai versato?</h2>
+          <h2>Le tue tasse, voce per voce</h2>
           <p class="tasse-p">Scrivi quanto hai pagato di tasse in un anno: lo scontrino ti mostra come si dividerebbe quella cifra tra le spese dello Stato.</p>
           <div class="ask">
             <label for="inp-tasse">Tasse pagate in un anno</label>
@@ -1225,7 +1225,7 @@ footer a { color: var(--hero-ink); }
   <div class="dlg-body">
     <div class="gloss">
       <details open><summary>Da dove vengono i numeri?</summary><p>Dai conti ufficiali dello Stato, pubblicati dalla Ragioneria Generale dello Stato (il "contabile" del Ministero dell'Economia). I dati su abitanti, famiglie e lavoratori sono dell'ISTAT. Il sito si aggiorna da solo quando escono dati nuovi.</p></details>
-      <details><summary>Che differenza c'è tra "dati definitivi" e "previsioni"?</summary><p>Per gli anni già finiti mostriamo quanto lo Stato ha davvero speso e incassato. Per l'anno in corso possiamo mostrare solo quanto prevede di spendere: i conti definitivi escono l'estate successiva.</p></details>
+      <details><summary>Che differenza c'è tra "dati definitivi" e "previsioni"?</summary><p>Per gli anni già finiti mostriamo quanto lo Stato ha speso e incassato. Per l'anno in corso possiamo mostrare solo quanto prevede di spendere: i conti definitivi escono l'estate successiva.</p></details>
       <details><summary>Perché non contate i BTP e BOT che scadono?</summary><p>Quando un BTP o un BOT scade, lo Stato restituisce i soldi a chi l'ha comprato e quasi sempre ne vende uno nuovo: è come rinnovare un prestito. Sono oltre 250 miliardi l'anno che non pagano nessun servizio, quindi li lasciamo fuori per non gonfiare i numeri. Gli interessi invece sono sempre inclusi. Se vuoi, puoi contarli dalle opzioni in alto (icona con i cursori).</p></details>
       <details><summary>Che cosa vuol dire "presi in prestito"?</summary><p>Ogni anno lo Stato spende più di quanto incassa con le tasse. La differenza (il "deficit") la prende in prestito vendendo BTP e BOT. Questi prestiti si sommano al debito pubblico, sul quale ogni anno si pagano interessi.</p></details>
       <details><summary>Perché la sanità sembra così piccola?</summary><p>Gli ospedali e i medici sono pagati dalle Regioni. Lo Stato dà alle Regioni gran parte di questi soldi, e li trovi nella voce "Soldi a Regioni e Comuni", non in "Salute (ministero)".</p></details>
@@ -1253,7 +1253,7 @@ footer a { color: var(--hero-ink); }
 </footer>
 
 <div class="consenso" id="consenso" role="region" aria-label="Consenso ai cookie" hidden>
-  <p>Con il tuo permesso usiamo Google Analytics per contare le visite in forma anonima e aggregata: ci serve a capire quali sezioni sono utili. Nessuna pubblicità, nessun dato venduto. <button type="button" class="linkfoot" style="color:var(--accent)" id="consenso-info">Dettagli</button></p>
+  <p>Con il tuo permesso usiamo Google Analytics per contare le visite in forma anonima e aggregata: ci serve a capire quali sezioni usate di più. Non usiamo i dati per la pubblicità e non li vendiamo. <button type="button" class="linkfoot" style="color:var(--accent)" id="consenso-info">Dettagli</button></p>
   <div class="az"><button type="button" id="consenso-no">Rifiuta</button><button type="button" class="si" id="consenso-si">Accetta</button></div>
 </div>
 
@@ -2214,7 +2214,7 @@ footer a { color: var(--hero-ink); }
       { v: pv ? pct((v / pv - 1) * 100) : "—", l: chiuso ? `rispetto al ${es.anno - 1}` : `rispetto al pagato ${es.anno - 1}` },
       { v: f && l ? pct((l.v / f.v - 1) * 100) : "—", l: f && l ? `dal ${f.anno} al ${l.anno}` : "variazione nel tempo" },
     ];
-    if (info.m && chiuso && info.m.stanziato) kpi.push({ v: `${nf0.format(info.m.valore / info.m.stanziato * 100)}%`, l: "dei soldi previsti è stato davvero speso" });
+    if (info.m && chiuso && info.m.stanziato) kpi.push({ v: `${nf0.format(info.m.valore / info.m.stanziato * 100)}%`, l: "dei soldi previsti è stato speso" });
     if (info.a) kpi.push({ v: String(info.a.missioni.length || 1), l: "voci di spesa comprese" });
     $("voce-kpi").innerHTML = kpi.map(x => `<div><span class="v">${x.v}</span><span class="l">${x.l}</span></div>`).join("");
 
@@ -2569,7 +2569,7 @@ footer a { color: var(--hero-ink); }
         serie: rend.map(e => { const c = copertura(e); return { anno: e.anno, v: entr(e) / c.spese * 100 }; }), fmt: v => nf0.format(v) + "%",
         frase: v => v >= 100 ? "Le entrate coprono tutta la spesa." : `Ogni 100 € di spesa, ${nf0.format(100 - v)} € sono presi in prestito.`, vai: "entrate" },
       { id: "previsto", titolo: "Previsto e speso", unita: "dei soldi previsti", meglio: "alto", soglie: [95, 85],
-        desc: "Quanto lo Stato ha davvero pagato rispetto ai soldi che il bilancio gli permetteva di spendere.",
+        desc: "Quanto lo Stato ha pagato rispetto ai soldi che il bilancio gli permetteva di spendere.",
         rif: "Soglie indicative: 95% e 85%", fonte: "Ragioneria Generale dello Stato",
         serie: rend.filter(e => e.stanziato).map(e => ({ anno: e.anno, v: e.spese / e.stanziato * 100 })), fmt: v => nf0.format(v) + "%",
         frase: v => `Su 100 € previsti, ne sono stati pagati ${nf0.format(v)}. Voce per voce lo trovi qui sotto.`, vai: "promesse" },
@@ -2599,7 +2599,7 @@ footer a { color: var(--hero-ink); }
   function renderControllo() {
     if (!DATA.macro) return;
     const ii = indicatori(), conta = s => ii.filter(i => i.stato === s).length;
-    $("ctrl-title").textContent = "Come stanno i conti dello Stato?";
+    $("ctrl-title").textContent = "I conti dello Stato in cinque indicatori";
     const annoI = d3.max(ii, i => i.anno), previsione = cur.fase !== 4;
     $("ctrl-lede").textContent = `Cinque indicatori dai dati ufficiali, anno ${annoI}${previsione ? ` (il ${cur.anno} è ancora in previsione: mostriamo gli ultimi dati definitivi)` : ""}: ${conta("rosso")} critici, ${conta("giallo")} da tenere d'occhio, ${conta("verde")} sotto controllo.`;
     const pallini = ii.map(i => `<button type="button" class="semi" data-id="${i.id}" style="--st:${STATI[i.stato].colore}"><i class="dot"></i><span>${i.titolo}</span><b>${i.fmt(i.v)}</b></button>`).join("");
@@ -2669,14 +2669,14 @@ footer a { color: var(--hero-ink); }
     }
     const c = cur && copertura(cur), M = DATA.macro, a = M && ultimoAnno(M.debito);
     return ({
-      controllo: "Come stanno i conti dello Stato? Il cruscotto di controllo con i semafori su debito, deficit e interessi.",
+      controllo: "I conti dello Stato in cinque indicatori: debito, deficit, interessi, entrate e spesa prevista.",
       debito: a ? `Il debito pubblico italiano è di ${nf0.format(M.debito[a] / 1e9)} miliardi: ${eur(M.debito[a] / demo("popolazione", a).v)} per ogni residente.` : "",
       entrate: c ? `Su 100 € spesi dallo Stato, ${c.d.euro} € sono presi in prestito.` : "",
       europa: "Come spende l'Italia rispetto agli altri Paesi europei?",
-      tasse: "Scopri dove vanno le tue tasse, voce per voce.",
+      tasse: "Lo scontrino delle tue tasse: come si divide quello che paghi tra le spese dello Stato.",
       persone: "Quanto costa lo Stato a ciascuno di noi?",
       tempo: "Come sono cambiati i conti dello Stato dal 2013?",
-    })[v] || (cur ? `Nel ${cur.anno} lo Stato ha speso ${mld(totale(cur))} di euro: ${eur(totale(cur) / pop(cur))} per ogni residente. Scopri dove vanno i nostri soldi.` : "Dove vanno i nostri soldi?");
+    })[v] || (cur ? `Nel ${cur.anno} lo Stato ha speso ${mld(totale(cur))} di euro: ${eur(totale(cur) / pop(cur))} per ogni residente. Con i dati ufficiali della Ragioneria.` : "Dove vanno i nostri soldi?");
   }
   function apriCondividi() {
     const url = SITO + "#" + vistaCorrente, testo = testoCondivisione();
