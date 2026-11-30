@@ -31,7 +31,7 @@ MANCANTI = []
 FASI = {2: "Legge di Bilancio", 3: "Legge di Assestamento", 4: "Rendiconto"}
 
 
-def get(url, tentativi=3, opzionale=False):
+def get(url, tentativi=5, opzionale=False):
     cache = CACHE / (hashlib.sha1(url.encode()).hexdigest() + ".json")
     if cache.exists():
         return json.loads(cache.read_text(encoding="utf-8"))
@@ -45,15 +45,19 @@ def get(url, tentativi=3, opzionale=False):
             cache.write_text(json.dumps(dati), encoding="utf-8")
             return dati
         except Exception as e:  # rete instabile: riprova
-            if getattr(e, "code", None) == 429 and i < tentativi - 1:  # il servizio chiede di rallentare
+            codice = getattr(e, "code", None)
+            if codice == 429 and i < tentativi - 1:  # il servizio chiede di rallentare
                 time.sleep(15 * (i + 1))
                 continue
-            if i == tentativi - 1:
+            # il server ha risposto con un errore (es. 500 noto su alcune missioni): bastano tre tentativi ravvicinati;
+            # se invece non risponde affatto (timeout, rete giù) si aspetta di più: 15, 30, 60, 120 secondi
+            ultimo = i >= (2 if codice else tentativi - 1)
+            if ultimo:
                 if opzionale:  # dettaglio non disponibile sul server: si prosegue senza
                     MANCANTI.append(url)
                     return None
                 raise RuntimeError(f"{url}: {e}")
-            time.sleep(2 * (i + 1))
+            time.sleep(2 * (i + 1) if codice else 15 * 2 ** i)
 
 
 def bds(endpoint, opzionale=False, **params):
