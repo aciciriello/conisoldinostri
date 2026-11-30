@@ -343,15 +343,6 @@ def novita(vecchi, nuovi):
 
 def aggiorna():
     """Scarica, controlla e salva. Restituisce (ok, rapporto) per lo script di aggiornamento settimanale."""
-    missioni = {int(m["id"]): m["descrizione"] for m in get(API + "missioni") if m["id"] != "0"}
-    anni_rendiconto = sorted(int(a) for a in get(API + "anni/?fase=4&entrateSpese=1&speseNavigazione=1"))
-    anni_previsione = sorted(int(a) for a in get(API + "anni/?fase=2&entrateSpese=1&speseNavigazione=1"))
-    ultimo = max(anni_previsione)
-
-    piani = [(a, 4) for a in anni_rendiconto]
-    piani += [(a, 2) for a in anni_previsione if a > max(anni_rendiconto)]
-    piani += [(a, 3) for a in anni_previsione if a > max(anni_rendiconto)]
-
     vecchi = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
     avvisi_fonti = []
     try:
@@ -363,21 +354,38 @@ def aggiorna():
         avvisi_fonti.append(f"OpenCoesione non raggiungibile ({e}): restano i dati aggiornati al "
                             f"{dati_coesione.get('aggiornato', 'precedente aggiornamento')}")
 
-    # I rendiconti degli anni chiusi sono definitivi: si riusano quelli già salvati e si riscaricano solo l'ultimo
-    # rendiconto e i dati dell'anno in corso. Così si fanno poche centinaia di richieste invece di 1.600
-    # (OpenBDAP rallenta o interrompe le richieste troppo numerose). COMPLETO=1 riscarica tutto.
-    salvati = {} if os.environ.get("COMPLETO") else {(e["anno"], e["fase"]): e for e in (vecchi or {}).get("esercizi", [])}
-    esercizi, riusati = [], 0
-    for anno, fase in piani:
-        if fase == 4 and anno < max(anni_rendiconto) and (anno, fase) in salvati:
-            esercizi.append(salvati[(anno, fase)])
-            riusati += 1
-            continue
-        print(f"  {anno} - {FASI[fase]}...", flush=True)
-        esercizi.append(esercizio(anno, fase, missioni))
-    if riusati:
-        print(f"  riusati {riusati} rendiconti definitivi già salvati", flush=True)
+    try:
+        missioni = {int(m["id"]): m["descrizione"] for m in get(API + "missioni") if m["id"] != "0"}
+        anni_rendiconto = sorted(int(a) for a in get(API + "anni/?fase=4&entrateSpese=1&speseNavigazione=1"))
+        anni_previsione = sorted(int(a) for a in get(API + "anni/?fase=2&entrateSpese=1&speseNavigazione=1"))
+        ultimo = max(anni_previsione)
 
+        piani = [(a, 4) for a in anni_rendiconto]
+        piani += [(a, 2) for a in anni_previsione if a > max(anni_rendiconto)]
+        piani += [(a, 3) for a in anni_previsione if a > max(anni_rendiconto)]
+
+        # I rendiconti degli anni chiusi sono definitivi: si riusano quelli già salvati e si riscaricano solo l'ultimo
+        # rendiconto e i dati dell'anno in corso. Così si fanno poche centinaia di richieste invece di 1.600
+        # (OpenBDAP rallenta o interrompe le richieste troppo numerose). COMPLETO=1 riscarica tutto.
+        salvati = {} if os.environ.get("COMPLETO") else {(e["anno"], e["fase"]): e for e in (vecchi or {}).get("esercizi", [])}
+        esercizi, riusati = [], 0
+        for anno, fase in piani:
+            if fase == 4 and anno < max(anni_rendiconto) and (anno, fase) in salvati:
+                esercizi.append(salvati[(anno, fase)])
+                riusati += 1
+                continue
+            print(f"  {anno} - {FASI[fase]}...", flush=True)
+            esercizi.append(esercizio(anno, fase, missioni))
+        if riusati:
+            print(f"  riusati {riusati} rendiconti definitivi già salvati", flush=True)
+
+    except RuntimeError as e:  # OpenBDAP non risponde da alcune reti (es. i server di GitHub): restano i conti già salvati
+        if not (vecchi and vecchi.get("esercizi")):
+            raise
+        esercizi, ultimo = vecchi["esercizi"], vecchi["ultimo_anno"]
+        avvisi_fonti.append(f"Ragioneria (OpenBDAP) non raggiungibile ({e}): restano i conti salvati il "
+                            f"{vecchi.get('aggiornato_il', 'precedente aggiornamento')}; per riscaricarli lanciare "
+                            "l'aggiornamento dal Mac e fare il push")
     dati = {
         "aggiornato_il": date.today().isoformat(),
         "fonti": {
