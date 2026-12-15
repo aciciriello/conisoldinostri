@@ -43,7 +43,9 @@ Il flusso `.github/workflows/aggiorna.yml` esegue `aggiorna.py` ogni lunedì mat
 
 Se un controllo fallisce, online restano i dati precedenti e l'esecuzione risulta fallita: GitHub manda un'email al proprietario.
 
-Per aggiornare a mano dal Mac e pubblicare: `.venv/bin/python scripts/aggiorna.py`, poi `git commit` e `git push`.
+Da dicembre 2026 la Ragioneria (OpenBDAP) e OpenCoesione non rispondono ai server di GitHub: lì il flusso tiene i dati salvati, con un avviso nel rapporto, e la data in pagina resta quella dell'ultimo scaricamento riuscito.
+
+Per questo l'aggiornamento gira anche sul Mac, ogni lunedì alle 7:30 (`bash scripts/programma_settimanale.sh`, per toglierlo `... rimuovi`). Se i dati cambiano, `scripts/pubblica.sh` fa commit e push e GitHub Pages ripubblica il sito. Se il Mac è spento, il giro parte alla prima accensione utile. A mano: `PUBBLICA_CMD=scripts/pubblica.sh .venv/bin/python scripts/aggiorna.py`.
 
 ## Senato: procedura manuale annuale
 

@@ -7,8 +7,8 @@ Esegue in sequenza:
 Ogni passo salva i nuovi dati solo se supera i controlli di coerenza; se un
 passo fallisce, i dati precedenti restano al loro posto.
 Scrive il rapporto in scripts/rapporti/ e, su Mac, mostra una notifica.
-Se la variabile d'ambiente PUBBLICA_CMD è impostata (es. un rsync verso il
-server), la esegue quando ci sono novità e nessun errore.
+Se la variabile d'ambiente PUBBLICA_CMD è impostata (sul Mac: scripts/pubblica.sh,
+che fa commit e push dei dati su GitHub), la esegue quando non ci sono errori.
 
 Uso:  .venv/bin/python scripts/aggiorna.py
 """
@@ -74,7 +74,7 @@ def main():
         tmp.write_text(json.dumps((nuove + elenco)[:30], ensure_ascii=False, indent=2), encoding="utf-8")
         tmp.replace(f)
 
-    if ok and novita and os.environ.get("PUBBLICA_CMD"):
+    if ok and os.environ.get("PUBBLICA_CMD"):  # il comando stesso non fa nulla se i dati non sono cambiati
         esito = subprocess.run(os.environ["PUBBLICA_CMD"], shell=True, capture_output=True, text=True)
         righe.append(f"Pubblicazione: {'riuscita' if esito.returncode == 0 else 'NON riuscita'}")
         if esito.returncode:

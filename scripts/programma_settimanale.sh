@@ -32,6 +32,11 @@ cat > "$PLIST" <<EOF
     <string>$PROGETTO/scripts/aggiorna.py</string>
   </array>
   <key>WorkingDirectory</key><string>$PROGETTO</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PUBBLICA_CMD</key><string>$PROGETTO/scripts/pubblica.sh</string>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
   <key>StartCalendarInterval</key>
   <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>7</integer><key>Minute</key><integer>30</integer></dict>
   <key>StandardOutPath</key><string>$PROGETTO/scripts/rapporti/launchd.log</string>
@@ -42,6 +47,6 @@ EOF
 
 launchctl bootout "gui/$(id -u)/$ETICHETTA" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$PLIST"
-echo "Aggiornamento settimanale installato: ogni lunedì alle 7:30."
+echo "Aggiornamento settimanale installato: ogni lunedì alle 7:30, con pubblicazione su GitHub."
 echo "Per provarlo subito:  launchctl kickstart gui/$(id -u)/$ETICHETTA"
 echo "Rapporto:             $PROGETTO/scripts/rapporti/ultimo.md"
