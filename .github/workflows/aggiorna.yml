@@ -30,11 +30,11 @@ jobs:
       name: github-pages
       url: ${{ steps.pubblica.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main  # l'ultima versione, compresi i dati salvati da un'esecuzione precedente in coda
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -61,13 +61,22 @@ jobs:
           git pull --rebase
           git push
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+      # GitHub Pages a volte non ritrova il pacchetto appena caricato ("Fetching artifact metadata failed"):
+      # si riprova una volta dopo un minuto prima di dare errore.
       - name: Pubblica
         id: pubblica
-        uses: actions/deploy-pages@v4
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Attende prima di riprovare
+        if: steps.pubblica.outcome == 'failure'
+        run: sleep 60
+      - name: Pubblica (secondo tentativo)
+        if: steps.pubblica.outcome == 'failure'
+        uses: actions/deploy-pages@v5
 
       - name: Segnala gli errori dell'aggiornamento
         if: steps.dati.outcome == 'failure'
