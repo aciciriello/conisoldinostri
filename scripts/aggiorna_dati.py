@@ -54,7 +54,9 @@ def get(url, tentativi=5, opzionale=False):
             # se invece non risponde affatto (timeout, rete giù) si aspetta di più: 15, 30, 60, 120 secondi
             ultimo = i >= (2 if codice else tentativi - 1)
             if ultimo:
-                if opzionale:  # dettaglio non disponibile sul server: si prosegue senza
+                # "opzionale" copre solo il dettaglio che il server dichiara di non avere (errore 500 noto);
+                # se il server non risponde affatto si ferma tutto, invece di aspettare richiesta dopo richiesta
+                if opzionale and codice:
                     MANCANTI.append(url)
                     return None
                 raise RuntimeError(f"{url}: {e}")
@@ -354,6 +356,7 @@ def aggiorna():
         avvisi_fonti.append(f"OpenCoesione non raggiungibile ({e}): restano i dati aggiornati al "
                             f"{dati_coesione.get('aggiornato', 'precedente aggiornamento')}")
 
+    aggiornato = date.today().isoformat()
     try:
         missioni = {int(m["id"]): m["descrizione"] for m in get(API + "missioni") if m["id"] != "0"}
         anni_rendiconto = sorted(int(a) for a in get(API + "anni/?fase=4&entrateSpese=1&speseNavigazione=1"))
@@ -383,11 +386,12 @@ def aggiorna():
         if not (vecchi and vecchi.get("esercizi")):
             raise
         esercizi, ultimo = vecchi["esercizi"], vecchi["ultimo_anno"]
+        aggiornato = vecchi.get("aggiornato_il", aggiornato)  # la data in pagina resta quella dell'ultimo scaricamento riuscito
         avvisi_fonti.append(f"Ragioneria (OpenBDAP) non raggiungibile ({e}): restano i conti salvati il "
                             f"{vecchi.get('aggiornato_il', 'precedente aggiornamento')}; per riscaricarli lanciare "
                             "l'aggiornamento dal Mac e fare il push")
     dati = {
-        "aggiornato_il": date.today().isoformat(),
+        "aggiornato_il": aggiornato,
         "fonti": {
             "bilancio": "Ragioneria Generale dello Stato - OpenBDAP (openbdap.rgs.mef.gov.it)",
             "popolazione": "Eurostat demo_gind, popolazione residente al 1 gennaio (dati ISTAT)",
